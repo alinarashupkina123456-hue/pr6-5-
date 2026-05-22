@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 5 - Обчислення суми</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .calc { background: #f9f9f9; padding: 20px; border-radius: 6px; width: 280px; border: 1px solid #e0e0e0; }
+        input { width: 80px; padding: 5px; margin: 5px 0; }
+        button { display: block; margin: 10px 0; padding: 6px 12px; }
+    </style>
+</head>
+<body>
+    <div class="calc">
+        <h3>Калькулятор суми</h3>
+        <label>Число 1: <input type="number" id="num1" value="0"></label><br>
+        <label>Число 2: <input type="number" id="num2" value="0"></label><br>
+        
+        <button onclick="calculateSum()">Обчислити суму</button>
+        
+        <label>Результат: <input type="text" id="sumResult" readonly></label>
+    </div>
+
+    <script>
+        function calculateSum() {
+            // Перетворюємо текстові значення полів у числа за допомогою parseFloat
+            const n1 = parseFloat(document.getElementById('num1').value) || 0;
+            const n2 = parseFloat(document.getElementById('num2').value) || 0;
+            const sum = n1 + n2;
+            
+            // 1. Вивід в окреме поле форми
+            document.getElementById('sumResult').value = sum;
+            
+            // 2. Вивід в діалогове вікно alert
+            alert("Результат обчислення суми: " + sum);
+        }
+    </script>
+</body>
+</html>
